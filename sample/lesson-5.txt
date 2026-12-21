@@ -1,0 +1,1 @@
+A database transaction is atomic if all its writes commit together or all roll back.

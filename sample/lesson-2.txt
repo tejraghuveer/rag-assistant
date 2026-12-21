@@ -1,0 +1,1 @@
+Queues process entries in arrival order. Enqueue adds at the rear and dequeue removes from the front.

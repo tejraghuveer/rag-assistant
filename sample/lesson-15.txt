@@ -1,0 +1,1 @@
+A cache stores recently used results to avoid repeated computation.

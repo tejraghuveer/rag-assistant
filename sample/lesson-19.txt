@@ -1,0 +1,1 @@
+A mutex restricts entry into a critical section to one thread at a time.

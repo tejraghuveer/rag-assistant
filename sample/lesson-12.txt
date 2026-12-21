@@ -1,0 +1,1 @@
+TCP provides a reliable ordered byte stream using acknowledgments and retransmission.

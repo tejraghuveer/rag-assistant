@@ -1,0 +1,1 @@
+A deadlock occurs when processes wait forever in a cycle for held resources.

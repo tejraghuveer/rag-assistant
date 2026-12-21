@@ -1,0 +1,1 @@
+Round robin scheduling allocates a fixed time slice to each runnable process.

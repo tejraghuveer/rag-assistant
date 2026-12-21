@@ -1,0 +1,21 @@
+question,file,page,chunk
+Which structure follows last in first out?,lesson-1.txt,1,1
+How does a queue remove entries?,lesson-2.txt,1,1
+What prerequisite does binary search have?,lesson-3.txt,1,1
+Which sorting method combines sorted halves?,lesson-4.txt,1,1
+What does transaction atomicity guarantee?,lesson-5.txt,1,1
+How do foreign keys connect tables?,lesson-6.txt,1,1
+Why can indexes slow down writes?,lesson-7.txt,1,1
+What makes processes deadlock?,lesson-8.txt,1,1
+How is CPU time shared in round robin?,lesson-9.txt,1,1
+How are virtual addresses translated?,lesson-10.txt,1,1
+What service translates hostnames into IPs?,lesson-11.txt,1,1
+How does TCP recover lost data?,lesson-12.txt,1,1
+Does UDP guarantee packet order?,lesson-13.txt,1,1
+What does HTTP 404 indicate?,lesson-14.txt,1,1
+Why cache calculation results?,lesson-15.txt,1,1
+How does BFS visit graph levels?,lesson-16.txt,1,1
+When does depth first traversal backtrack?,lesson-17.txt,1,1
+Can primary key columns be null?,lesson-18.txt,1,1
+What prevents two threads from entering a critical section together?,lesson-19.txt,1,1
+How expensive is a worst case linear scan?,lesson-20.txt,1,1

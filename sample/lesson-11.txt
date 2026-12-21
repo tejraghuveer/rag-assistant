@@ -1,0 +1,1 @@
+DNS resolves domain names to IP addresses.

@@ -1,0 +1,1 @@
+Stacks remove the most recently added item first. Push adds an item and pop removes it.

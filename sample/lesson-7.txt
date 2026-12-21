@@ -1,0 +1,1 @@
+Database indexes accelerate lookups but add storage and write overhead.

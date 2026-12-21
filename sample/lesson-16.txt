@@ -1,0 +1,1 @@
+Breadth first search uses a queue and explores vertices one level at a time.

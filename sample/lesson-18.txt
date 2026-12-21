@@ -1,0 +1,1 @@
+A primary key uniquely identifies each row and cannot contain null values.

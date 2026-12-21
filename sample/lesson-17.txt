@@ -1,0 +1,1 @@
+Depth first search follows one branch until it must backtrack.

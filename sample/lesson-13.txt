@@ -1,0 +1,1 @@
+UDP sends datagrams without delivery or ordering guarantees.
