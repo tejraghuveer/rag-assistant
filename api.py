@@ -75,7 +75,7 @@ def answer(question, hits):
         for item in data["answers"][:3]:
             n, quote = item["source"], item["quote"].strip()
             if (
-                type(n) != int
+                type(n) is not int
                 or not 1 <= n <= len(hits)
                 or not quote
                 or quote not in hits[n - 1]["text"]

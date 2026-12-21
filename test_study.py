@@ -1,6 +1,5 @@
 import json
 import re
-from types import SimpleNamespace
 
 import httpx
 import numpy as np
@@ -79,5 +78,5 @@ def test_grounding(monkeypatch):
             request=httpx.Request("POST", "https://example.org"),
             json={"choices": [{"message": {"content": msg}}]},
         )
-        monkeypatch.setattr(httpx, "post", lambda *a, **kw: response)
+        monkeypatch.setattr(httpx, "post", lambda *a, r=response, **kw: r)
         assert api.answer("what?", hits)[0] == expected

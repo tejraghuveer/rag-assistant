@@ -47,15 +47,20 @@ function App() {
     [paste, tab] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
     bottom = useRef<HTMLDivElement>(null);
-  function save(all: SetInfo[]) {
-    localStorage.setItem(
-      key,
-      JSON.stringify(demo ? all : all.map((s) => ({ ...s, chat: [] }))),
-    );
-    setSets(all);
+  function save(updater: SetInfo[] | ((prev: SetInfo[]) => SetInfo[])) {
+    setSets((prev) => {
+      const next = typeof updater === "function" ? updater(prev) : updater;
+      localStorage.setItem(
+        key,
+        JSON.stringify(demo ? next : next.map((s) => ({ ...s, chat: [] }))),
+      );
+      return next;
+    });
   }
-  function update(change: Partial<SetInfo>) {
-    save(sets.map((s) => (s.id === id ? { ...s, ...change } : s)));
+  function update(change: Partial<SetInfo>, targetId = id) {
+    save((prev) =>
+      prev.map((s) => (s.id === targetId ? { ...s, ...change } : s)),
+    );
   }
   useEffect(() => {
     if (demo) return;
@@ -63,7 +68,7 @@ function App() {
     status("Opening study set…");
     request("/history?group=" + id)
       .then((chat) => {
-        if (active) update({ chat });
+        if (active) update({ chat }, id);
       })
       .catch(() => {
         if (active) fail("Could not connect to the study API.");

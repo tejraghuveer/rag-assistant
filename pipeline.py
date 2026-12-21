@@ -77,7 +77,7 @@ class Index:
 
     def add(self, group, name, raw):
         doc = hashlib.sha256(
-            group.encode() + b"\\0" + name.encode() + b"\\0" + raw
+            group.encode() + b"\0" + name.encode() + b"\0" + raw
         ).hexdigest()
         ids, docs, meta, windows = [], [], [], []
         count = 0
@@ -110,7 +110,10 @@ class Index:
         )
         hits, seen = [], set()
         for m, body, d in zip(
-            result["metadatas"][0], result["documents"][0], result["distances"][0]
+            result["metadatas"][0],
+            result["documents"][0],
+            result["distances"][0],
+            strict=True,
         ):
             key = (m["doc"], m["chunk"])
             if key in seen or 1 - d < threshold:
@@ -140,6 +143,6 @@ if __name__ == "__main__":
         index.add("cli", file.name, file.read_bytes())
     matches = index.search("cli", args.question)
     for hit in matches:
-        print("{file} p.{page} #{chunk} ({score})\\n{text}".format(**hit))
+        print("{file} p.{page} #{chunk} ({score})\n{text}".format(**hit))
     if not matches:
         print("Not in your notes")
