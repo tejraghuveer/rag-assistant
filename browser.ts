@@ -55,6 +55,7 @@ async function vector(text:string){
 export async function lookup(question:string,docs:Source[]):Promise<Turn>{
   let sources:Source[]=[],answer='Closest passages · MiniLM'
   try{
+    await Promise.race([encoder??=load(),new Promise((_,reject)=>setTimeout(reject,12000))])
     const q=await vector(question)
     const ranked=[]
     for(const src of docs){
@@ -64,7 +65,7 @@ export async function lookup(question:string,docs:Source[]):Promise<Turn>{
     sources=ranked.sort((a,b)=>b.score-a.score).filter(x=>x.score>=.38).slice(0,3).map(x=>x.src)
   }catch{
     answer='Closest passages · keyword fallback'
-    const terms=question.toLowerCase().match(/[a-z0-9]{4,}/g)?.filter(t=>!['what','where','when','which','does','that','this','from','with','have','about','explain'].includes(t))||[]
+    const terms=question.toLowerCase().match(/[a-z0-9]{3,}/g)?.filter(t=>!['the','and','how','why','can','are','for','what','where','when','which','does','that','this','from','with','have','about','explain'].includes(t))||[]
     sources=docs.filter(d=>terms.length && terms.every(t=>d.text.toLowerCase().includes(t))).slice(0,3)
   }
   return {question,answer:sources.length?answer:'Not in your notes',sources}
