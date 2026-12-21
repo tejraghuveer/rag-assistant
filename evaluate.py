@@ -1,4 +1,5 @@
 """Run against a folder of PDF/TXT files and a separately labeled CSV."""
+
 import csv
 import sys
 import tempfile
@@ -19,8 +20,12 @@ if __name__ == "__main__":
         total = 0
         for n, row in enumerate(rows, 1):
             hits = index.search("eval", row["question"])
-            ok = any(h["file"] == row["file"] and h["page"] == int(row["page"])
-                     and h["chunk"] == int(row["chunk"]) for h in hits)
+            ok = any(
+                h["file"] == row["file"]
+                and h["page"] == int(row["page"])
+                and h["chunk"] == int(row["chunk"])
+                for h in hits
+            )
             total += ok
             print(n, "hit" if ok else "miss")
-        print(f"Hit@3 = {total}/{len(rows)} ({total/len(rows):.1%})")
+        print(f"Hit@3 = {total}/{len(rows)} ({total / len(rows):.1%})")

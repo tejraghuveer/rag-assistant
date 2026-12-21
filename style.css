@@ -1,55 +1,323 @@
 @import "tailwindcss";
-:root{font:15px/1.6 "Segoe UI",sans-serif;color:#18213a;background:#f8f9fe}
-header,.brand,button,.file,form,summary{display:flex;align-items:center;gap:10px}
-header{height:76px;justify-content:space-between;background:white;border-bottom:1px solid #e3e7f1;padding:0 4%}
-.brand{font-size:22px;font-weight:730;letter-spacing:-.9px}
-.brand span,.primary{background:#5449dc;color:white;border-radius:11px;padding:10px}
-.tag,small,summary{color:#5045bd;background:#efefff;border-radius:9px;font-size:13px;padding:5px 10px}
-main{display:grid;grid-template-columns:270px 1fr;height:calc(100dvh - 76px);max-width:1536px;margin:auto}
-aside{padding:36px 23px;border-right:1px solid #e4e6f0;font-weight:600;color:#43506b;overflow:auto}
-label{font-size:12px;text-transform:uppercase;letter-spacing:1.6px}
-button,select,summary{cursor:pointer}
-button{font-weight:600;justify-content:center}
-button:hover{filter:brightness(.91);color:#4033c0}
-.primary:hover{color:white}
-button:disabled{opacity:.48;cursor:default}
-select,dialog input,textarea,form,.secondary,.add{padding:11px 15px;border-radius:12px;border:1px solid #dce0ec;background:white}
-select,.add,dialog input,textarea{width:100%;margin:9px 0}
-.add{border-style:dashed;color:#4e44ca}
-.file{font-size:14px;padding:7px 0;overflow-wrap:anywhere}
-svg{flex-shrink:0}
-.hint{font-size:13px;color:#65718b;font-weight:400;margin-top:12px}
-section{display:flex;flex-direction:column;min-height:0;min-width:0;background:white}
-.thread{flex:1;overflow:auto;display:flex;flex-direction:column;padding:30px 6%}
-.intro{text-align:center;margin:auto;max-width:455px}
-.art{position:relative;margin:0 auto 26px;width:130px;height:116px;border-radius:60%;background:#f1f1ff;display:grid;place-items:center}
-.sheet{background:white;border:2px solid #9692ed;transform:rotate(-11deg);border-radius:10px;width:72px;height:90px;padding:16px 10px;box-shadow:6px 5px #d8d7ff}
-i{display:block;height:4px;margin-bottom:8px;background:#c3c2f5;border-radius:4px}
-i:nth-child(2){background:#ffcc81}
-.art svg{position:absolute;right:1px;bottom:3px;color:#584dda;background:#efefff;border-radius:15px}
-h1{font-size:clamp(29px,4vw,42px);letter-spacing:-1.8px;font-weight:700;line-height:1.25;margin-bottom:14px}
-.intro p{font-size:17px;color:#65708a}
-.primary{padding:12px 19px}
-.sample{color:#5145cd;margin:22px auto;font-size:14px}
-article,.composer{margin:0 auto;width:100%;max-width:790px;overflow-wrap:anywhere}
-article{padding:12px 0}
-.question{margin:0 0 24px auto;width:fit-content;max-width:85%;background:#efefff;padding:11px 17px;border-radius:18px 18px 4px 18px}
-details{margin-top:10px;white-space:pre-wrap;color:#48516a}
-summary{width:fit-content;max-width:100%;margin-bottom:7px}
-.composer{padding:12px 24px 20px}
-form{box-shadow:0 5px 24px #2931680d;border-radius:18px;padding:10px 10px 10px 20px}
-form:focus-within{border-color:#685cee}
-form input{flex:1;min-width:0;outline:0}
-form button.primary{padding:10px}
-dialog{margin:auto;width:min(440px,92%);border-radius:20px;padding:25px;color:inherit}
-dialog::backdrop{background:#15193666}
-textarea{height:180px}
-input::file-selector-button{padding:6px 12px;background:#efefff;color:#5145cd;border-radius:8px;margin-right:10px;cursor:pointer}
-@media(max-width:720px){
-header{height:62px}.brand{font-size:18px}.brand span{padding:6px}.tag{font-size:11px}
-main{display:flex;flex-direction:column;height:calc(100dvh - 62px)}
-aside{display:flex;align-items:center;gap:10px;padding:6px 15px;flex-shrink:0}
-aside .hint,aside .file,aside label,aside>div:nth-child(3){display:none}
-select,.add{margin:4px 0;font-size:13px;padding:8px;min-width:0}.add{max-width:145px}
-section{flex:1}.art{zoom:.72;margin-bottom:14px}.intro p{font-size:15px}.composer{padding:6px 15px 12px}.thread{padding:18px}
+:root {
+  font:
+    15px/1.6 "Segoe UI",
+    sans-serif;
+  color: #18213a;
+  background: #f8f9fe;
+}
+header,
+.brand,
+button,
+.file,
+form,
+summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  height: 76px;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #e3e7f1;
+  padding: 0 4%;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 730;
+  letter-spacing: -0.9px;
+}
+.brand span,
+.primary {
+  background: #5449dc;
+  color: white;
+  border-radius: 11px;
+  padding: 10px;
+}
+.tag,
+small,
+summary {
+  color: #5045bd;
+  background: #efefff;
+  border-radius: 9px;
+  font-size: 13px;
+  padding: 5px 10px;
+}
+main {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  height: calc(100dvh - 76px);
+  max-width: 1536px;
+  margin: auto;
+}
+aside {
+  padding: 36px 23px;
+  border-right: 1px solid #e4e6f0;
+  font-weight: 600;
+  color: #43506b;
+  overflow: auto;
+}
+label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  font-weight: 600;
+  justify-content: center;
+}
+button:hover {
+  filter: brightness(0.91);
+  color: #4033c0;
+}
+.primary:hover {
+  color: white;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+select,
+dialog input,
+textarea,
+form,
+.secondary,
+.add {
+  padding: 11px 15px;
+  border-radius: 12px;
+  border: 1px solid #dce0ec;
+  background: white;
+}
+select,
+.add,
+dialog input,
+textarea {
+  width: 100%;
+  margin: 9px 0;
+}
+.add {
+  border-style: dashed;
+  color: #4e44ca;
+}
+.file {
+  font-size: 14px;
+  padding: 7px 0;
+  overflow-wrap: anywhere;
+}
+svg {
+  flex-shrink: 0;
+}
+.hint {
+  font-size: 13px;
+  color: #65718b;
+  font-weight: 400;
+  margin-top: 12px;
+}
+section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: white;
+}
+.thread {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 6%;
+}
+.intro {
+  text-align: center;
+  margin: auto;
+  max-width: 455px;
+}
+.art {
+  position: relative;
+  margin: 0 auto 26px;
+  width: 130px;
+  height: 116px;
+  border-radius: 60%;
+  background: #f1f1ff;
+  display: grid;
+  place-items: center;
+}
+.sheet {
+  background: white;
+  border: 2px solid #9692ed;
+  transform: rotate(-11deg);
+  border-radius: 10px;
+  width: 72px;
+  height: 90px;
+  padding: 16px 10px;
+  box-shadow: 6px 5px #d8d7ff;
+}
+i {
+  display: block;
+  height: 4px;
+  margin-bottom: 8px;
+  background: #c3c2f5;
+  border-radius: 4px;
+}
+i:nth-child(2) {
+  background: #ffcc81;
+}
+.art svg {
+  position: absolute;
+  right: 1px;
+  bottom: 3px;
+  color: #584dda;
+  background: #efefff;
+  border-radius: 15px;
+}
+h1 {
+  font-size: clamp(29px, 4vw, 42px);
+  letter-spacing: -1.8px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+.intro p {
+  font-size: 17px;
+  color: #65708a;
+}
+.primary {
+  padding: 12px 19px;
+}
+.sample {
+  color: #5145cd;
+  margin: 22px auto;
+  font-size: 14px;
+}
+article,
+.composer {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 790px;
+  overflow-wrap: anywhere;
+}
+article {
+  padding: 12px 0;
+}
+.question {
+  margin: 0 0 24px auto;
+  width: fit-content;
+  max-width: 85%;
+  background: #efefff;
+  padding: 11px 17px;
+  border-radius: 18px 18px 4px 18px;
+}
+details {
+  margin-top: 10px;
+  white-space: pre-wrap;
+  color: #48516a;
+}
+summary {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 7px;
+}
+.composer {
+  padding: 12px 24px 20px;
+}
+form {
+  box-shadow: 0 5px 24px #2931680d;
+  border-radius: 18px;
+  padding: 10px 10px 10px 20px;
+}
+form:focus-within {
+  border-color: #685cee;
+}
+form input {
+  flex: 1;
+  min-width: 0;
+  outline: 0;
+}
+form button.primary {
+  padding: 10px;
+}
+dialog {
+  margin: auto;
+  width: min(440px, 92%);
+  border-radius: 20px;
+  padding: 25px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #15193666;
+}
+textarea {
+  height: 180px;
+}
+input::file-selector-button {
+  padding: 6px 12px;
+  background: #efefff;
+  color: #5145cd;
+  border-radius: 8px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  header {
+    height: 62px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand span {
+    padding: 6px;
+  }
+  .tag {
+    font-size: 11px;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 62px);
+  }
+  aside {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 15px;
+    flex-shrink: 0;
+  }
+  aside .hint,
+  aside .file,
+  aside label,
+  aside > div:nth-child(3) {
+    display: none;
+  }
+  select,
+  .add {
+    margin: 4px 0;
+    font-size: 13px;
+    padding: 8px;
+    min-width: 0;
+  }
+  .add {
+    max-width: 145px;
+  }
+  section {
+    flex: 1;
+  }
+  .art {
+    zoom: 0.72;
+    margin-bottom: 14px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .composer {
+    padding: 6px 15px 12px;
+  }
+  .thread {
+    padding: 18px;
+  }
 }
